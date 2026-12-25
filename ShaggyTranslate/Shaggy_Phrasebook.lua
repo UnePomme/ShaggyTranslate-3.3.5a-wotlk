@@ -1,3 +1,6 @@
+-- ShaggyTranslate (standalone): when the ShaggyAIO pack is loaded with its own ShaggyTranslate module switched on, this copy
+-- stays off (switch that module off in Shaggy_Hub to use this one)
+if Shaggy_ModuleIsOn and Shaggy_ModuleIsOn("Translate") then return end
 --[[
 	ShaggyTranslate phrasebook (new code by Shaggy): a small offline English <-> Spanish translator.
 	No companion program and no internet: word lists, whole phrases and a few grammar rules, all in this file.
@@ -57,6 +60,52 @@ prize=premio; gift=regalo; school=escuela; coffee=café; beer=cerveza; morning=m
 weekend=fin de semana:m; truth=verdad; reason=razón; case=caso; example=ejemplo; time=vez; thing=cosa;
 voice=voz:f; sound=sonido; music=música; picture=imagen:f; build=build:f; spec=especialización;
 rotation=rotación; macro=macro:f; bar=barra; interface=interfaz:f; mistake=error; fault=culpa;
+sentence=frase:f; phrase=frase:f; christmas=navidad; birthday=cumpleaños:m; party=fiesta; holiday=vacaciones:f; hunger=hambre:f; thirst=sed:f;
+heat=calor:m; fear=miedo; hurry=prisa; sleep=sueño; dream=sueño; love=amor; heart=corazón; head=cabeza; hand=mano:f; eye=ojo; face=cara;
+body=cuerpo; foot=pie:m; arm=brazo; leg=pierna; back=espalda; mouth=boca; hair=pelo; blood=sangre:f; bone=hueso; skin=piel:f;
+father=padre:m; dad=papá:m; mother=madre:f; mom=mamá; son=hijo; daughter=hija; child=niño; baby=bebé:m; wife=esposa; husband=esposo;
+girlfriend=novia; boyfriend=novio; girl=chica; boy=chico; uncle=tío; aunt=tía; cousin=primo; grandfather=abuelo; grandmother=abuela;
+dog=perro; cat=gato; horse=caballo; bird=pájaro; fish=pez:m; animal=animal:m; dragon=dragón; wolf=lobo; bear=oso; spider=araña; snake=serpiente:f;
+car=coche:m; bus=autobús:m; train=tren:m; plane=avión; ship=barco; boat=bote:m; street=calle:f; store=tienda; shop=tienda; market=mercado;
+restaurant=restaurante:m; hospital=hospital:m; church=iglesia; office=oficina; room=habitación; kitchen=cocina; bathroom=baño; bed=cama;
+table=mesa; chair=silla; book=libro; paper=papel:m; pen=bolígrafo; movie=película; song=canción; story=historia; news=noticias:f;
+weather=clima:m; rain=lluvia; snow=nieve:f; sun=sol:m; moon=luna; star=estrella; sky=cielo; sea=mar:m; river=río; mountain=montaña;
+forest=bosque:m; tree=árbol:m; flower=flor:f; stone=piedra; wood=madera; metal=metal:m; light=luz:f; shadow=sombra; wind=viento; earth=tierra;
+air=aire:m; storm=tormenta; summer=verano; winter=invierno; spring=primavera; fall=otoño; monday=lunes:m; tuesday=martes:m;
+wednesday=miércoles:m; thursday=jueves:m; friday=viernes:m; saturday=sábado; sunday=domingo; breakfast=desayuno; lunch=almuerzo;
+dinner=cena; bread=pan:m; meat=carne:f; chicken=pollo; rice=arroz:m; cheese=queso; milk=leche:f; egg=huevo; fruit=fruta; apple=manzana;
+sugar=azúcar:m; salt=sal:f; wine=vino; juice=jugo; tea=té:m; student=estudiante:m; teacher=profesor; doctor=médico; boss=jefe;
+king=rey:m; queen=reina; lord=señor; lady=señora; knight=caballero; soldier=soldado; army=ejército; hero=héroe:m; demon=demonio; devil=diablo;
+god=dios:m; angel=ángel:m; soul=alma; ghost=fantasma:m; monster=monstruo; giant=gigante:m; beast=bestia; undead=no-muerto; elf=elfo; dwarf=enano;
+orc=orco; troll=trol:m; human=humano; gnome=gnomo; tauren=tauren:m; castle=castillo; tower=torre:f; cave=cueva; bridge=puente:m; temple=templo;
+village=aldea; island=isla; kingdom=reino; land=tierra; north=norte:m; south=sur:m; east=este:m; west=oeste:m; center=centro; middle=medio;
+top=parte superior:f; bottom=fondo; corner=esquina; line=línea; circle=círculo; color=color:m; size=tamaño; shape=forma; kind=tipo; type=tipo;
+half=mitad:f; piece=pedazo; pair=par:m; lot=montón; rest=resto; total=total:m; amount=cantidad; price=precio; discount=descuento; fee=tarifa;
+tip=propina; debt=deuda; deal=trato; offer=oferta; bid=puja; buyout=compra directa; stack=montón; charge=carga; token=ficha; badge=insignia;
+emblem=emblema:m; mark=marca; seal=sello; scroll=pergamino; glyph=glifo; bandage=venda; elixir=elixir:m; flask=frasco; totem=tótem:m;
+trap=trampa; arrow=flecha; bullet=bala; bow=arco; gun=arma de fuego; staff=bastón; wand=varita; dagger=daga; axe=hacha; mace=maza;
+hammer=martillo; spear=lanza; helm=yelmo; helmet=casco; chest=pecho; cloak=capa; boots=botas:f; gloves=guantes:m; belt=cinturón;
+pants=pantalones:m; shoulder=hombro; neck=cuello; necklace=collar:m; wrist=muñeca; bracers=brazales:m; shirt=camisa; tabard=tabardo;
+threat=amenaza; aggro=aggro:m; range=alcance:m; distance=distancia; speed=velocidad; power=poder:m; energy=energía; rage=ira; crit=crítico;
+hit=golpe:m; haste=celeridad; armor penetration=penetración de armadura; resistance=resistencia; defense=defensa; block=bloqueo;
+parry=parada; dodge=esquiva; duel=duelo; kill=muerte:f; corpse=cadáver:m; graveyard=cementerio; spirit healer=sanador de espíritus;
+flight=vuelo; flight path=ruta de vuelo; hearthstone=piedra de hogar; inn=posada; innkeeper=posadero; guard=guardia:m; npc=pnj:m;
+quest giver=dador de misiones; objective=objetivo; goal=meta; step=paso; guide=guía; tutorial=tutorial:m; tip=consejo; advice=consejo;
+secret=secreto; joke=broma; lie=mentira; promise=promesa; favor=favor:m; opinion=opinión; choice=elección; decision=decisión; plan=plan:m;
+future=futuro; past=pasado; beginning=principio; middle=medio; history=historia; age=edad; birth=nacimiento; health=salud:f; pain=dolor:m;
+noise=ruido; silence=silencio; peace=paz:f; fun=diversión; hobby=pasatiempo; sport=deporte:m; soccer=fútbol:m; football=fútbol:m; ball=pelota;
+password=contraseña; email=correo electrónico; discord=discord:m; stream=directo; screenshot=captura de pantalla; keyboard=teclado;
+mouse=ratón; headset=auriculares:m; microphone=micrófono; mic=micrófono; camera=cámara; battery=batería; power outage=apagón; delay=retraso;
+queue=cola; timer=temporizador; countdown=cuenta atrás; clock=reloj:m; calendar=calendario; schedule=horario; meeting=reunión; class=clase:f;
+homework=tarea; exam=examen:m; university=universidad; job=trabajo; salary=sueldo; vacation=vacaciones:f; trip=viaje:m; ticket=boleto;
+hotel=hotel:m; beach=playa; park=parque:m; neighborhood=barrio; neighbor=vecino; stranger=desconocido; newbie=novato; noob=novato; veteran=veterano;
+pro=profesional:m; cheater=tramposo; scammer=estafador; scam=estafa; thief=ladrón; ninja=ninja:m; troll=trol:m; spammer=spammer:m; bot=bot:m;
+hacker=hacker:m; gm=maestro de juego; game master=maestro de juego; admin=administrador; moderator=moderador; developer=desarrollador;
+community=comunidad; forum=foro; post=publicación; comment=comentario; vote=voto; rank=rango; title=título; officer=oficial:m; recruit=recluta:m;
+roster=plantilla; application=solicitud; requirement=requisito; attunement=sintonización; lockout=bloqueo; cooldown=reutilización;
+phase=fase:f; mechanic=mecánica; strategy=estrategia; tactic=táctica; position=posición; stack=acumulación; debuff=perjuicio; curse=maldición;
+poison=veneno; disease=enfermedad; bleed=sangrado; stun=aturdimiento; silence=silencio; root=enraizamiento; fear=miedo; charm=encanto;
+aura=aura; seal=sello; blessing=bendición; totem=tótem:m; shield=escudo; absorb=absorción; heal=cura; tick=pulso; proc=proc:m;
 ]]
 
 -- adjectives (masculine form; -o becomes -a for feminine)
@@ -78,6 +127,28 @@ magic=mágico; physical=físico; pretty=bonito; ugly=feo; interesting=interesant
 amazing=increíble; strange=extraño; weird=raro; certain=cierto; clear=claro; equal=igual; next=próximo;
 calm=tranquilo; nervous=nervioso; glad=contento; worried=preocupado; broken=roto; slow=lento; installed=instalado; holy=sagrado; free=libre; welcome=bienvenido; alone=solo; sick=enfermo;
 bored=aburrido; fine=bien; ok=bien; okay=bien; afk=ausente;
+beautiful=hermoso; handsome=guapo; cute=lindo; precious=precioso; lovely=encantador; sweet=dulce; kind=amable; polite=educado; rude=grosero;
+mean=malo; evil=malvado; brave=valiente; shy=tímido; quiet=callado; loud=ruidoso; serious=serio; honest=honesto; lazy=perezoso; poor=pobre;
+rich=rico; young=joven; tall=alto; fat=gordo; thin=delgado; skinny=flaco; heavy=pesado; light=ligero; dark=oscuro; bright=brillante; clean=limpio;
+dirty=sucio; wet=mojado; dry=seco; warm=cálido; cool=fresco; fresh=fresco; sweet=dulce; bitter=amargo; delicious=delicioso; tasty=rico;
+hungry=hambriento; thirsty=sediento; sleepy=soñoliento; drunk=borracho; healthy=sano; hurt=herido; wounded=herido; scared=asustado;
+afraid=asustado; surprised=sorprendido; confused=confundido; excited=emocionado; proud=orgulloso; jealous=celoso; lonely=solitario; single=soltero;
+married=casado; pregnant=embarazada; famous=famoso; popular=popular; favorite=favorito; special=especial; simple=simple; complicated=complicado;
+useful=útil; useless=inútil; necessary=necesario; ready=preparado; late=tardío; early=temprano; recent=reciente; modern=moderno; ancient=antiguo;
+huge=enorme; giant=gigante; tiny=diminuto; wide=ancho; narrow=estrecho; deep=profundo; thick=grueso; round=redondo; flat=plano; sharp=afilado;
+soft=suave; rough=áspero; smooth=liso; hard=duro; strong=fuerte; powerful=poderoso; mighty=poderoso; deadly=mortal; immune=inmune; invisible=invisible;
+visible=visible; hidden=oculto; secret=secreto; public=público; private=privado; personal=personal; local=local; foreign=extranjero; native=nativo;
+american=estadounidense; mexican=mexicano; spanish=español; english=inglés; latin=latino; european=europeo; second=segundo; third=tercero;
+double=doble; triple=triple; extra=extra; total=total; complete=completo; partial=parcial; several=varios; many=muchos; few=pocos; other=otro;
+another=otro; such=tal; entire=entero; general=general; specific=específico; exact=exacto; similar=parecido; opposite=opuesto; average=promedio;
+maximum=máximo; minimum=mínimo; unique=único; only=único; limited=limitado; unlimited=ilimitado; temporary=temporal; permanent=permanente;
+instant=instantáneo; ranged=a distancia; melee=cuerpo a cuerpo; elite=élite; undead=no-muerto; cursed=maldito; damned=maldito; blessed=bendito;
+bound=ligado; soulbound=ligado al alma; tradeable=intercambiable; stackable=apilable; usable=utilizable; equipped=equipado; enchanted=encantado;
+buffed=bufado; nerfed=nerfeado; overpowered=demasiado fuerte; broken=roto; bugged=con errores; laggy=con lag; toxic=tóxico; salty=picado;
+chill=tranquilo; relaxed=relajado; patient=paciente; impatient=impaciente; careful=cuidadoso; careless=descuidado; guilty=culpable; innocent=inocente;
+fair=justo; unfair=injusto; legal=legal; illegal=ilegal; cheap=barato; worth=valioso; valuable=valioso; worthless=sin valor; expensive=costoso;
+terrible=terrible; horrible=horrible; awful=horrible; wonderful=maravilloso; fantastic=fantástico; incredible=increíble; excellent=excelente;
+decent=decente; mediocre=mediocre; absurd=absurdo; ridiculous=ridículo; silly=tonto; dumb=tonto; clever=listo; wise=sabio; curious=curioso;
 ]]
 -- these go before the noun in Spanish; these use "estar" instead of "ser"
 local ADJ_PRE = "best better worse worst first last next same good bad"
@@ -110,6 +181,35 @@ download=descargar; update=actualizar; test=probar; try=probar; arrive=llegar; c
 travel=viajar; exist=existir; order=mandar; go up=subir; go down=bajar; lower=bajar; translate=traducir;
 type=escribir; press=presionar; click=clicar; configure=configurar; enable=activar; disable=desactivar;
 answer=contestar; touch=tocar; cook=cocinar; watch=ver; prefer=preferir; recommend=recomendar; matter=importar; log in=conectarse; log out=desconectarse;
+like=gustar; sing=cantar; dance=bailar; laugh=reír; cry=llorar; smile=sonreír; scream=gritar; shout=gritar; yell=gritar; whistle=silbar;
+kiss=besar; hug=abrazar; marry=casarse con; miss=extrañar; care=cuidar; worry=preocuparse; relax=relajarse; enjoy=disfrutar; suffer=sufrir;
+hurt=doler; burn=quemar; freeze=congelar; cut=cortar; push=empujar; throw=tirar; catch=atrapar; grab=agarrar; hold=sostener; drop=dejar caer;
+lift=levantar; raise=levantar; climb=escalar; swim=nadar; drive=conducir; fall=caer; sit=sentarse; stand=estar de pie; wake up=despertarse;
+get up=levantarse; go to sleep=ir a dormir; shower=ducharse; wash=lavar; dress=vestirse; cook=cocinar; bake=hornear; taste=probar; smell=oler;
+pay attention=prestar atención; count=contar; measure=medir; weigh=pesar; build=construir; destroy=destruir; draw=dibujar; paint=pintar;
+print=imprimir; copy=copiar; paste=pegar; record=grabar; stream=transmitir; upload=subir; connect=conectar; disconnect=desconectar;
+log=registrar; register=registrar; sign=firmar; accept=aceptar; decline=rechazar; refuse=rechazar; reject=rechazar; cancel=cancelar;
+confirm=confirmar; allow=permitir; forbid=prohibir; promise=prometer; swear=jurar; lie=mentir; cheat=hacer trampa; scam=estafar; rob=robar;
+borrow=pedir prestado; lend=prestar; owe=deber; rent=alquilar; hire=contratar; fire=despedir; retire=retirarse; visit=visitar; invite=invitar;
+introduce=presentar; greet=saludar; thank=agradecer; apologize=disculparse; forgive=perdonar; blame=culpar; complain=quejarse; argue=discutir;
+discuss=discutir; agree=estar de acuerdo; disagree=no estar de acuerdo; decide=decidir; plan=planear; prepare=preparar; organize=organizar;
+manage=manejar; control=controlar; lead=dirigir; command=mandar; obey=obedecer; serve=servir; protect=proteger; guard=vigilar; rescue=rescatar;
+escape=escapar; flee=huir; hide=esconderse; chase=perseguir; hunt=cazar; fish=pescar; gather=recolectar; mine=minar; skin=desollar;
+harvest=cosechar; plant=plantar; grow=crecer; shrink=encoger; increase=aumentar; decrease=disminuir; reduce=reducir; improve=mejorar;
+upgrade=mejorar; fix=reparar; solve=resolver; guess=adivinar; imagine=imaginar; dream=soñar; wish=desear; expect=esperar; doubt=dudar;
+wonder=preguntarse; notice=notar; realize=darse cuenta; recognize=reconocer; compare=comparar; prove=probar; suggest=sugerir; offer=ofrecer;
+request=pedir; ask for=pedir; order=pedir; demand=exigir; require=requerir; include=incluir; contain=contener; belong=pertenecer; depend=depender;
+deserve=merecer; avoid=evitar; prevent=evitar; ignore=ignorar; mute=silenciar; block=bloquear; unlock=desbloquear; lock=bloquear; bind=ligar;
+stack=apilar; split=dividir; divide=dividir; combine=combinar; mix=mezclar; fill=llenar; empty=vaciar; cover=cubrir; hang=colgar; tie=atar;
+spawn=aparecer; respawn=reaparecer; appear=aparecer; disappear=desaparecer; vanish=desaparecer; shine=brillar; explode=explotar; shoot=disparar;
+stab=apuñalar; slash=cortar; smash=aplastar; crush=aplastar; stun=aturdir; silence=silenciar; root=enraizar; slow=ralentizar; snare=ralentizar;
+fear=asustar; charm=encantar; curse=maldecir; bless=bendecir; cleanse=limpiar; purge=purgar; absorb=absorber; reflect=reflejar; resist=resistir;
+block=bloquear; parry=parar; charge=cargar; rush=apresurarse; hurry=apresurarse; sneak=acechar; stealth=usar sigilo; mount=montar; dismount=desmontar;
+teleport=teletransportar; port=teletransportar; release=liberar; revive=revivir; ress=resucitar; zerg=zergear; kite=kitear; nuke=reventar;
+burst=reventar; focus=concentrarse en; switch=cambiar; swap=cambiar; assist=asistir; mark=marcar; target=apuntar a; aim=apuntar;
+aggro=tomar aggro; overaggro=robar aggro; ninja=ninjear; reserve=reservar; bid=pujar; auction=subastar; post=publicar; list=listar;
+undercut=rebajar; gamble=apostar; bet=apostar; grind=farmear; quest=hacer misiones; explore=explorar; discover=descubrir; unlock=desbloquear;
+complete=completar; turn in=entregar; deliver=entregar; collect=recoger; pick up=recoger; abandon=abandonar; track=rastrear; scout=explorar;
 ]]
 -- with no subject at the start of a line these mean "I ..." (need tank = necesito tanque); others are orders
 local VERB_FIRST = "need want have know think believe look for search sell buy hope love hate understand remember forget see feel"
@@ -166,6 +266,30 @@ preferir|pres=prefiero,prefieres,prefiere,preferimos,prefieren|pret=preferí,pre
 recomendar|pres=recomiendo,recomiendas,recomienda,recomendamos,recomiendan;
 agradecer|pres=agradezco,agradeces,agradece,agradecemos,agradecen;
 abrir|part=abierto; escribir|part=escrito; romper|part=roto;
+reír|pres=río,ríes,ríe,reímos,ríen|pret=reí,reíste,rió,reímos,rieron|ger=riendo;
+caer|pres=caigo,caes,cae,caemos,caen|pret=caí,caíste,cayó,caímos,cayeron|ger=cayendo|part=caído;
+pedir|pres=pido,pides,pide,pedimos,piden|pret=pedí,pediste,pidió,pedimos,pidieron|ger=pidiendo;
+servir|pres=sirvo,sirves,sirve,servimos,sirven|pret=serví,serviste,sirvió,servimos,sirvieron|ger=sirviendo;
+contar|pres=cuento,cuentas,cuenta,contamos,cuentan;
+soñar|pres=sueño,sueñas,sueña,soñamos,sueñan;
+doler|pres=duelo,dueles,duele,dolemos,duelen;
+mentir|pres=miento,mientes,miente,mentimos,mienten|pret=mentí,mentiste,mintió,mentimos,mintieron|ger=mintiendo;
+conducir|pres=conduzco,conduces,conduce,conducimos,conducen|pret=conduje,condujiste,condujo,condujimos,condujeron;
+construir|pres=construyo,construyes,construye,construimos,construyen|pret=construí,construiste,construyó,construimos,construyeron|ger=construyendo;
+destruir|pres=destruyo,destruyes,destruye,destruimos,destruyen|pret=destruí,destruiste,destruyó,destruimos,destruyeron|ger=destruyendo;
+huir|pres=huyo,huyes,huye,huimos,huyen|pret=huí,huiste,huyó,huimos,huyeron|ger=huyendo;
+oler|pres=huelo,hueles,huele,olemos,huelen;
+resolver|pres=resuelvo,resuelves,resuelve,resolvemos,resuelven|part=resuelto;
+merecer|pres=merezco,mereces,merece,merecemos,merecen;
+reconocer|pres=reconozco,reconoces,reconoce,reconocemos,reconocen;
+aparecer|pres=aparezco,apareces,aparece,aparecemos,aparecen;
+crecer|pres=crezco,creces,crece,crecemos,crecen;
+ofrecer|pres=ofrezco,ofreces,ofrece,ofrecemos,ofrecen;
+obedecer|pres=obedezco,obedeces,obedece,obedecemos,obedecen;
+proteger|pres=protejo,proteges,protege,protegemos,protegen;
+sugerir|pres=sugiero,sugieres,sugiere,sugerimos,sugieren|pret=sugerí,sugeriste,sugirió,sugerimos,sugirieron|ger=sugiriendo;
+despertar|pres=despierto,despiertas,despierta,despertamos,despiertan;
+sentar|pres=siento,sientas,sienta,sentamos,sientan;
 ]]
 -- English irregular verbs:  base=third person,past,-ing,past participle  (empty = regular)
 local EN_IRREGULAR = [[
@@ -179,6 +303,11 @@ sleep=,slept; eat=,ate,,eaten; drink=,drank,,drunk; choose=,chose,,chosen; show=
 spend=,spent; keep=,kept; lead=,led; let=,let,letting; feel=,felt; meet=,met; break=,broke,,broken;
 steal=,stole,,stolen; die=,died,dying; quit=,quit,quitting; stop=,stopped,stopping; drop=,dropped,dropping;
 skip=,skipped,skipping; ban=,banned,banning; log=,logged,logging; reset=,reset,resetting; begin=,began,beginning;
+sing=,sang,,sung; swim=,swam,swimming,swum; drive=,drove,,driven; fall=,fell,,fallen; sit=,sat,sitting; stand=,stood; wake=,woke,,woken;
+cut=,cut,cutting; throw=,threw,,thrown; catch=,caught; hold=,held; build=,built; draw=,drew,,drawn; grow=,grew,,grown; hide=,hid,hiding,hidden;
+shoot=,shot; swear=,swore,,sworn; lie=,lied,lying; hurt=,hurt; burn=,burned; freeze=,froze,,frozen; lend=,lent; owe=,owed; bet=,bet,betting;
+bid=,bid,bidding; split=,split,splitting; shine=,shone; hang=,hung; bind=,bound; grind=,ground; forgive=,forgave,,forgiven; swap=,swapped,swapping;
+stab=,stabbed,stabbing; grab=,grabbed,grabbing; hug=,hugged,hugging; plan=,planned,planning; rob=,robbed,robbing; stun=,stunned,stunning;
 ]]
 
 -- other words
@@ -198,6 +327,18 @@ each=cada; every=cada; both=ambos; enough=suficiente; one=uno; two=dos; three=tr
 six=seis; seven=siete; eight=ocho; nine=nueve; ten=diez; hundred=cien; thousand=mil; ok=ok; okay=ok;
 please=por favor; thanks=gracias; sorry=perdón; hello=hola; hi=hola; hey=hola; bye=adiós; late=tarde;
 early=temprano; far=lejos; fast=rápido; mine=mío; yours=tuyo; lol=jaja; haha=jaja; else=más; ago=hace;
+of course=claro; perhaps=quizás; probably=probablemente; obviously=obviamente; actually=en realidad; finally=por fin; suddenly=de repente;
+usually=normalmente; often=a menudo; rarely=rara vez; ever=alguna vez; once=una vez; twice=dos veces; around=alrededor; through=a través de;
+across=a través de; along=a lo largo de; under=debajo de; over=encima de; above=encima de; below=debajo de; next to=al lado de;
+in front of=delante de; toward=hacia; towards=hacia; since=desde; although=aunque; though=aunque; however=sin embargo; instead=en lugar;
+unless=a menos que; whether=si; either=cualquiera; neither=ninguno; none=ninguno; any=algún; some=algunos; whatever=lo que sea;
+whenever=cuando sea; wherever=donde sea; anyway=de todos modos; otherwise=si no; therefore=por lo tanto; especially=especialmente;
+exactly=exactamente; totally=totalmente; completely=completamente; absolutely=absolutamente; definitely=definitivamente; seriously=en serio;
+honestly=honestamente; basically=básicamente; literally=literalmente; quite=bastante; pretty=bastante; kinda=algo; even=incluso;
+alone=solo; ahead=adelante; forward=adelante; away=lejos; nowhere=ningún lado; somewhere=algún lado; everywhere=todos lados; anywhere=cualquier lado;
+eleven=once; twelve=doce; twenty=veinte; thirty=treinta; forty=cuarenta; fifty=cincuenta; million=millón; zero=cero; half=medio;
+
+wow=guau; oops=ups; sir=señor; goodbye=adiós; damn=maldición; hell=infierno;
 ]]
 -- Spanish words that only matter when reading Spanish
 local ES_WORDS = [[
@@ -210,6 +351,21 @@ hola=hello; adios=bye; perdon=sorry; favor=favor; falta=missing; faltan=missing;
 unas=some; mi=my; mis=my; tu=your; tus=your; su=their; sus=their; cual=which; quien=who; donde=where;
 cuanto=how much; cuantos=how many; porque=because; nada=nothing; solo=only; sobre=about; entre=between;
 para=for; sin=without; con=with; de=of; en=in; que=that; si=if; cuando=when; a=to; y=and; o=or; no=no; muy=very;
+hermosa=beautiful; guapa=pretty; linda=cute; preciosa=precious; bonita=pretty; navidad=christmas; cumple=birthday; hambre=hunger; sed=thirst;
+calor=heat; diablos=hell; carajo=hell; mierda=crap; joder=damn; coño=damn; maldita=damned; ojala=hopefully; ojalá=hopefully; acá=here;
+allá=there; ahí=there; asi=like this; así=like this; segun=according to; según=according to; mientras=while; aunque=although; sino=but;
+pero=but; ni=nor; apenas=barely; demasiado=too much; bastante=quite; poco=little; poca=little; pocos=few; pocas=few; tanto=so much;
+tanta=so much; tantos=so many; cada=each; cualquier=any; ningun=no; ningún=no; ninguno=none; ninguna=none; otro=another; otra=another;
+otros=others; otras=others; mismo=same; misma=same; este=this; esta=this; estos=these; estas=these; ese=that; esa=that; esos=those;
+esas=those; aquel=that; aquella=that; mio=mine; mío=mine; mia=mine; mía=mine; tuyo=yours; tuya=yours; nuestro=our; nuestra=our;
+señor=sir; señora=madam; don=mr; doña=mrs; amigos=friends; amiga=friend; chicos=guys; chavos=guys; gente=people; tio=dude; tío=dude;
+hermano=brother; mano=bro; bro=bro; viejo=dude; oye=hey; oiga=hey; mira=look; dime=tell me; dame=give me; ven=come; vente=come;
+toma=take; anda=come on; venga=come on; ojo=careful; cuidado=careful; ayuda=help; socorro=help; salud=cheers; suerte=luck; animo=cheer up;
+ánimo=cheer up; felicidades=congratulations; enhorabuena=congratulations; bienvenido=welcome; bienvenida=welcome; saludos=greetings;
+buenas=hello; hasta=until; verdad=right; cierto=true; mentira=lie; obvio=obviously; exacto=exactly; igual=same; genial=great;
+perfecto=perfect; listo=ready; lista=ready; vale=ok; okey=ok; oki=ok; va=ok; sale=ok; simon=yes; simón=yes; nel=no; nah=no;
+ayudame=help me; invitame=invite me; sigueme=follow me; esperame=wait for me; muestrame=show me; escuchame=listen to me;
+callate=shut up; vete=go away; dejame=leave me; cuidate=take care; avisame=let me know; susurrame=whisper me; pasame=pass me; mandame=send me;
 ]]
 
 -- whole phrases (matched before anything else, in both directions)
@@ -240,6 +396,41 @@ calm down=cálmate; thank you for the group=gracias por el grupo;
 what happened=qué pasó; what do you need=qué necesitas; what are you doing=qué haces; how about you=y tú;
 i agree=estoy de acuerdo; i would like=quisiera; with me=conmigo; with you=contigo; i like=me gusta >; do you like=te gusta >; i do not like=no me gusta >; we like=nos gusta >;
 i am sorry=lo siento; what time=a qué hora; last spot=último lugar; let us=vamos a >; i have to go=me tengo que ir;
+this is=esto es; that is=eso es; that was=eso fue; it was=fue; what the hell=qué diablos; what the heck=qué diablos;
+merry christmas=feliz navidad; happy new year=feliz año nuevo; happy birthday=feliz cumpleaños; happy holidays=felices fiestas;
+i am cold=tengo frío; i am very cold=tengo mucho frío; i am hot=tengo calor; i am very hot=tengo mucho calor; i am hungry=tengo hambre;
+i am very hungry=tengo mucha hambre; i am thirsty=tengo sed; i am sleepy=tengo sueño; i am very sleepy=tengo mucho sueño; i am scared=tengo miedo;
+i am in a hurry=tengo prisa; i am lucky=tengo suerte; you are right=tienes razón; you are wrong=te equivocas; i am right=tengo razón;
+it is hot=hace calor; it is very hot=hace mucho calor; it is cold=hace frío; it is very cold=hace mucho frío;
+how old are you=cuántos años tienes; i am bored=estoy aburrido; it is boring=es aburrido; i am tired=estoy cansado;
+i love you=te quiero; i love you so much=te quiero mucho; i love you=te amo; i miss you=te extraño; i like you=me gustas;
+what does that mean=qué significa eso; what does it mean=qué significa; what do you mean=qué quieres decir; i mean=quiero decir;
+have a nice day=que tengas un buen día; have a good day=que tengas un buen día; have a good night=que tengas buena noche;
+take care=cuídate; sleep well=que duermas bien; get well soon=que te mejores; no worries=no pasa nada; it is fine=está bien;
+it is ok=está bien; i am almost done=ya casi termino; almost there=ya casi; of course=claro que sí; of course not=claro que no;
+the way i want=como quiero; the way you want=como quieres; the way it should=como debería; this way=por aquí; that way=por allá;
+a little sentence=una frase corta; in english=en inglés; in spanish=en español; how do you say=cómo se dice; what is this=qué es esto;
+what is that=qué es eso; who are you=quién eres; who is it=quién es; i am from=soy de; where do you live=dónde vives; i live in=vivo en;
+what time is it=qué hora es; see you soon=hasta pronto; until next time=hasta la próxima; long time no see=cuánto tiempo sin verte;
+how is it going=cómo te va; how are things=qué tal todo; all good=todo bien; not much=no mucho; same here=igual aquí; me neither=yo tampoco;
+i think so too=yo también lo creo; you too=tú también; same to you=igualmente; nice one=bien hecho; well done=bien hecho; good idea=buena idea;
+no idea=ni idea; who knows=quién sabe; it depends=depende; why not=por qué no; what for=para qué; so what=y qué; how come=cómo así;
+
+i am going to sleep=me voy a dormir; i am going to eat=voy a comer; i have to work=tengo que trabajar; i am at work=estoy en el trabajo;
+i am busy=estoy ocupado; i am free=estoy libre; i am new=soy nuevo; i am new here=soy nuevo aquí; i am learning=estoy aprendiendo;
+i am learning spanish=estoy aprendiendo español; i am learning english=estoy aprendiendo inglés; my spanish is bad=mi español es malo;
+my english is bad=mi inglés es malo; speak slowly=habla despacio; can you repeat=puedes repetir; i did not understand=no entendí;
+do you understand=entiendes; do you need help=necesitas ayuda; can you help me=puedes ayudarme; can i help=puedo ayudar;
+can i join=puedo unirme; can i come=puedo ir; do you want to play=quieres jugar; do you want to come=quieres venir;
+
+need dps=necesito dps; last boss=último jefe; first boss=primer jefe; next boss=siguiente jefe; one more boss=un jefe más;
+full group=grupo completo; group is full=el grupo está lleno; link achievement=linkea el logro; whisper me=susúrrame; invite please=invita por favor;
+thanks for the help=gracias por la ayuda; thanks for everything=gracias por todo; thanks for the run=gracias por la partida;
+thanks for the invite=gracias por la invitación; sorry for the wait=perdón por la espera; sorry i am late=perdón por llegar tarde;
+my connection is bad=mi conexión es mala; i got disconnected=me desconecté; i have lag=tengo lag; i am lagging=tengo lag;
+i have to leave=tengo que irme; i need to go=tengo que irme; last one=el último; that is all=eso es todo; that is it=eso es todo;
+what the hell is that=qué diablos es eso; what the hell is this=qué diablos es esto; i am new to=soy nuevo en; come here=ven aquí;
+leave me alone=déjame en paz; trust me=confía en mí; shut up=cállate; go away=vete; how much is the=cuánto cuesta el;
 ]]
 -- English short forms written out before translating
 local CONTRACT = [[
@@ -252,6 +443,10 @@ arent=are not; wasn't=was not; wasnt=was not; weren't=were not; couldn't=could n
 let's=let us; lets=let us; that's=that is; thats=that is; what's=what is; whats=what is; where's=where is;
 who's=who is; there's=there is; theres=there is; here's=here is; gonna=going to; wanna=want to;
 gotta=have to; gimme=give me; lemme=let me; ain't=is not; y'all=you; i'd=i would;
+he'd=he would; she'd=she would; we'd=we would; they'd=they would; you'd=you would; wouldn't=would not; wouldnt=would not;
+hasn't=has not; hasnt=has not; haven't=have not; havent=have not; hadn't=had not; mustn't=must not; shouldnt=should not; couldnt=could not;
+werent=were not; it'd=it would; that'll=that will; who'll=who will; whos=who is; wheres=where is; hows=how is; how's=how is; heres=here is;
+kinda=kind of; sorta=sort of; outta=out of; lotta=lot of; tryna=trying to; hafta=have to; ima=i am going to; imma=i am going to;
 ]]
 -- common English words, only used to tell English from Spanish
 local EN_COMMON = "the a an is are was were be been am i you he she it we they me him her us them my your his our their this that these those have has had do does did will would can could should may might must shall of in on at to for from by with about as into like through after over between out against during without before under around among and or but if because so than too very just not no yes there here then now when where why how all any both each few more most other some such only own same up down off again once what which who whom s t get got go going went come came make made know knew think thought take took see saw want give gave use find found tell told ask work seem feel try leave call need pls one two"
@@ -279,6 +474,16 @@ cuz=because; cus=because; coz=because; u=you; ur=your; ppl=people; tho=though; t
 b4=before; l8r=later; gr8=great; any1=anyone; ne1=anyone; some1=someone; every1=everyone; 2day=today;
 tmrw=tomorrow; tmr=tomorrow; 2moro=tomorrow; w/e=whatever; ez=easy; k=ok; kk=ok; ye=yes; yea=yes; yeh=yes;
 nah=no;
+bf=boyfriend; gf=girlfriend; bff=best friend; fam=family; bday=birthday; xmas=christmas; pic=picture; pics=pictures; vid=video;
+min=minute; mins=minutes; sec=second; secs=seconds; hr=hour; hrs=hours; wk=week; yr=year; tho=though; rly=really; srsly=seriously;
+def=definitely; defo=definitely; abt=about; w/=with; w/o=without; bc=because; b/c=because; ofc=of course; nvmd=never mind; idc=I do not care;
+idgaf=I do not care; smh=shaking my head; tysm=thank you so much; ily=I love you; hmu=message me; dm=message; pm=message; gg=good game;
+ggs=good game; ggwp=good game, well played; glhf=good luck, have fun; wtf=what the hell; wth=what the hell; omfg=oh my god; lmao=haha;
+lmfao=haha; rofl=haha; xd=haha; hahaha=haha; hehe=haha; tyty=thank you; np=no problem; npnp=no problem; gtg=I have to go; g2g=I have to go;
+afk=away; brb=be right back; bbiab=be back in a bit; wb=welcome back; ded=dead; rip=dead; op=overpowered; nerf=weaken; dps=dps; aoe=area damage;
+dot=damage over time; hot=heal over time; los=line of sight; kos=kill on sight; pvp=pvp; pve=pve; rp=roleplay; twink=twink; main=main character;
+toon=character; char=character; chars=characters; acc=account; pw=password; disc=discord; vent=voice chat; ts=voice chat; mic=microphone;
+yeah=yes; yep=yes; yup=yes; nope=no; dude=friend; buddy=friend; mate=friend; bro=brother; bruh=brother; omg=oh my god; hmm=hm;
 ]]
 local SLANG_ES = [[
 q=que; k=que; ke=que; qe=que; xq=porque; xk=porque; pq=porque; pk=porque; porq=porque; x=por; xa=para; pa=para;
@@ -312,6 +517,23 @@ bichos=enemigos; pulear=atraer enemigos; pullear=atraer enemigos; ninjear=robar 
 mancos=malos jugadores; ventormenta=Stormwind; forjaz=Ironforge; entrañas=Undercity;
 cima del trueno=Thunder Bluff; lunargenta=Silvermoon; dala=Dalaran; orgri=Orgrimmar; ogri=Orgrimmar;
 pdc=Trial of the Crusader;
+jo=yo; io=yo; llo=yo; ablo=hablo; abla=habla; ablas=hablas; ablar=hablar; aser=hacer; ase=hace; asen=hacen; aciendo=haciendo; boy=voy;
+bamos=vamos; ba=va; bas=vas; ai=hay; ay=hay; ahy=hay; haber=a ver; ber=ver; beo=veo; bes=ves; bien=bien; bn=bien; vien=bien; tb=también;
+kiero=quiero; kieres=quieres; kiere=quiere; qiero=quiero; quero=quiero; nesecitas=necesitas; nesesitas=necesitas; nesecita=necesita;
+tngo=tengo; tnes=tienes; tiens=tienes; sta=está; stas=estás; stoy=estoy; staba=estaba; tava=estaba; taba=estaba; pued=puede; pudo=pudo;
+ps=pues; pss=pues; pus=pues; osea=o sea; ósea=o sea; orita=ahorita; ahurita=ahorita; ahora=ahora; aora=ahora; ora=ahora; oy=hoy; ayer=ayer;
+mñana=mañana; manana=mañana; noxe=noche; nxe=noche; dia=día; anio=año; anios=años; ano=año; anos=años; aki=aquí; aca=acá; alla=allá;
+ak=acá; kasa=casa; ksa=casa; xfis=por favor; plox=por favor; grasiass=gracias; graciass=gracias; graciasss=gracias; muxas=muchas;
+muxo=mucho; muxa=mucha; muchisimo=mucho; muchisimas=muchas; demasiao=demasiado; cansao=cansado; pasao=pasado; nada=nada; nah=no;
+sii=sí; siii=sí; siiii=sí; sep=sí; see=sí; sisi=sí; noo=no; nooo=no; nop=no; ok=ok; oka=ok; okis=ok; vale=vale; dale=de acuerdo;
+wn=amigo; weon=amigo; wea=cosa; bro=hermano; brou=hermano; hermanito=hermano; mi rey=amigo; crack=genial; maquina=genial; máquina=genial;
+capo=genial; idolo=genial; ídolo=genial; chucha=diablos; chingados=diablos; verga=diablos; ptm=diablos; csm=diablos; ctm=diablos;
+alv=al diablo; nmms=no inventes; nms=no inventes; ntp=no te preocupes; tqm=te quiero mucho; tkm=te quiero mucho; bb=bebé; bbe=bebé;
+xd=jaja; xdd=jaja; jsjs=jaja; jsjsjs=jaja; jajaj=jaja; jajajaja=jaja; ajaj=jaja; ajaja=jaja; ajajaj=jaja; jejeje=jeje; jiji=jeje; kjj=jaja;
+kjjj=jaja; khe=qué; ke=qué; q tal=qué tal; ktal=qué tal; komo=cómo; xq=por qué; pq=por qué; dnd=dónde; cdo=cuándo; cuant=cuánto;
+feli=feliz; felis=feliz; navida=navidad; cumple=cumpleaños; fiestaa=fiesta; hermosoo=hermoso; lindoo=lindo; presioso=precioso;
+sanaor=sanador; tanke=tanque; tanq=tanque; heal=sanador; healer=sanador; tank=tanque; dps=dps; raid=raid; boss=jefe; bos=jefe; loot=botín;
+drop=botín; farmear=farmear; farmeo=farmeo; rushear=apresurar; rush=rápido; nerfear=debilitar; bufar=dar buffs; wipear=morir todos;
 ]]
 
 ------------------------------------------------------------------------

@@ -1,16 +1,18 @@
-<!-- written by export-translate (ShaggyAIO). Delete this line to stop the export from replacing this file. -->
+<!-- written by export-translate. Delete this line to stop the export from replacing this file. -->
 # ShaggyTranslate
 
 English / Spanish chat translation for World of Warcraft 3.3.5a (Wrath of the Lich King), done entirely inside the game.
 
-Current version: 3.0.94
+Current version: 3.2
+
+<img src="images/ShaggyTranslate.png" width="478" alt="ShaggyTranslate">
 
 ## What it does
 
 - **Reading:** chat you receive in the other language is printed translated under the original line.
 - **Sending:** `/spanish` and `/english` translate what you type and post it to the channel you typed it in.
 - Works in say, yell, party, raid, raid warning, battleground, guild, officer, whispers and numbered channels.
-- With WIM (WoW Instant Messenger) installed, whisper translations also show in its windows, and the send commands work from them. WIM is optional.
+- With ShaggyMessenger or WIM (WoW Instant Messenger) installed, whisper translations also show in their windows, and the send commands work from them. Neither is needed.
 
 | You type | Posted to chat |
 |---|---|
@@ -54,5 +56,6 @@ To teach it words, add them to the lists at the top of `Shaggy_Phrasebook.lua` (
 
 ## Credits and license
 
-Written by Shaggy for the ShaggyAIO addon pack. See `LICENSE` for the license.
+Written by Shaggy. One of the Shaggy addons; it works on its own. See `LICENSE` for the license.
+The window's look uses art from DiabolicUI (MIT license, in the addon's `skin` folder). See `CREDITS.md` in the addon folder.
 WIM (WoW Instant Messenger) is by Pazza and is not included.

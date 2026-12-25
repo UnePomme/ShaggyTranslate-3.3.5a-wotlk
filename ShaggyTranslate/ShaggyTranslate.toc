@@ -1,10 +1,12 @@
 ## Interface: 30300
-## Title: ShaggyTranslate|cFF00FF00 v3.0.94|r
-## Notes: English / Spanish chat translation inside the game: no other program, no internet. /spanish, /english, /stranslate.
+## Title: ShaggyTranslate|cFF00FF00 v3.2|r
+## Notes: English / Spanish chat translation inside the game. /spanish, /english, /stranslate.
 ## Author: Shaggy
-## Version: 3.0.94
-## OptionalDeps: WIM
+## Version: 3.2
+## OptionalDeps: WIM, ShaggyMessenger, !Shaggy_Core
 ## SavedVariablesPerCharacter: ShaggyTranslateDB
 
+skin\ShaggySkin.lua
 Shaggy_Phrasebook.lua
 Shaggy_Translate.lua
+Import.lua

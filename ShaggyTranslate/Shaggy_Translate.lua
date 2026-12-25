@@ -1,10 +1,13 @@
+-- ShaggyTranslate (standalone): when the ShaggyAIO pack is loaded with its own ShaggyTranslate module switched on, this copy
+-- stays off (switch that module off in Shaggy_Hub to use this one)
+if Shaggy_ModuleIsOn and Shaggy_ModuleIsOn("Translate") then return end
 --[[
 	ShaggyTranslate (new code by Shaggy): English <-> Spanish chat translation, all inside the game.
 	The translating is done by Shaggy_Phrasebook.lua (word lists, phrases and a few grammar rules; rough on
 	purpose). Nothing outside the game is used: no companion program, no internet.
 	- Chat you receive (say, yell, party, raid, battleground, guild, officer, whispers, and optionally your numbered
 	  channels) that is in the other language is printed translated under the original:  ST [Guild] Name (es): ...
-	  Whispers also get the line in that person's WIM window.
+	  Whispers also get the line in that person's WIM window, or their conversation in ShaggyMessenger.
 	- Sending:  /spanish need a tank for heroic  posts the Spanish to the channel it was typed in (also from a WIM
 	  whisper window);  /english ...  does the same the other way;  /st ...  translates into the language that
 	  is not yours. What you typed is shown to you under the posted line (only you see it).
@@ -21,9 +24,8 @@ local NAME = {}
 for _, l in ipairs(LANGS) do NAME[l[1]] = l[2] end
 local function Other(lang) return (lang == "es") and "en" or "es" end
 
--- settings: inside the ShaggyAIO pack they live in the pack's per-character table; as a standalone addon in its own
+-- settings: in ShaggyTranslateDB (saved per character)
 local function Store()
-	if Shaggy_Module then ShaggyCoreCharDB = ShaggyCoreCharDB or {} return ShaggyCoreCharDB end
 	ShaggyTranslateDB = ShaggyTranslateDB or {}
 	return ShaggyTranslateDB
 end
@@ -75,6 +77,8 @@ wimTimer:SetScript("OnUpdate", function(self)
 			local all = e[1] and WIM and WIM.windows and WIM.windows.active and WIM.windows.active.whisper
 			local win = all and (all[e[1]] or all[e[1]:sub(1, 1):upper() .. e[1]:sub(2):lower()])
 			if win and win.AddMessage then pcall(win.AddMessage, win, e[2], r, g, b) end
+			-- and into that person's conversation in ShaggyMessenger
+			if e[1] and ShaggyMessenger and ShaggyMessenger.Note then pcall(ShaggyMessenger.Note, e[1], e[2]) end
 		else left = left + 1 end
 	end
 	if left == 0 then self:Hide() end
@@ -159,7 +163,16 @@ local function Send(lang, text, editBox)
 	local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
 	local name = editBox and editBox.GetName and editBox:GetName() or ""
 	local kind, target
-	if focus and focus ~= editBox and focus.GetParent then
+	if focus and focus ~= editBox and focus == _G.ShaggyMessengerBox and ShaggyMessenger and (ShaggyMessenger.Target or ShaggyMessenger.Selected) then
+		-- typed in ShaggyMessenger's box: to whoever its open tab talks to (a whisper to the person whose
+		-- conversation is open, the guild, the group, a channel)
+		if ShaggyMessenger.Target then
+			kind, target = ShaggyMessenger.Target()
+		else
+			local who = ShaggyMessenger.Selected()
+			if who then kind, target = "WHISPER", who end
+		end
+	elseif focus and focus ~= editBox and focus.GetParent then
 		-- another box has the keyboard: a WIM window (it passes its slash commands on to the chat box)
 		local w = focus:GetParent()
 		if w and w.type == "whisper" and w.theUser and not w.isBN then kind, target = "WHISPER", w.theUser
@@ -255,6 +268,7 @@ local function MakeList(button, key)
 		end)
 	end
 	list:Hide()
+	if ShaggySkin and ShaggySkin.Menu then ShaggySkin.Menu(list) end
 	lists[#lists + 1] = list
 	button:SetScript("OnClick", function()
 		local show = not list:IsShown()
@@ -298,6 +312,7 @@ local function MakeChatList(button)
 	list:SetPoint("TOPLEFT", button, "BOTTOMLEFT", 0, 2)
 	list:SetWidth(200)
 	list:Hide()
+	if ShaggySkin and ShaggySkin.Menu then ShaggySkin.Menu(list) end
 	local rows = {}
 	local function Fill()
 		local items = {}
@@ -343,7 +358,7 @@ local function MakeWindow()
 	win = CreateFrame("Frame", "ShaggyTranslateFrame", UIParent)
 	win:SetWidth(380) win:SetHeight(290)
 	win:SetPoint("CENTER")
-	win:SetFrameStrata("DIALOG")
+	win:SetFrameStrata("HIGH")
 	win:SetBackdrop({ bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background", edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
 		tile = true, tileSize = 32, edgeSize = 32, insets = { left = 11, right = 12, top = 12, bottom = 11 } })
 	win:EnableMouse(true) win:SetMovable(true) win:RegisterForDrag("LeftButton")
@@ -377,13 +392,17 @@ local function MakeWindow()
 	help:SetPoint("BOTTOMLEFT", 24, 20) help:SetPoint("BOTTOMRIGHT", -24, 20)
 	help:SetJustifyH("LEFT") help:SetJustifyV("BOTTOM")
 	help:SetHeight(52)
-	help:SetText("English and Spanish, translated inside the game (rough). Sending:  /spanish need a tank  posts the Spanish to the channel you typed it in (also in WIM whisper windows);  /english  does the reverse.")
+	help:SetText("English and Spanish, translated inside the game (rough). Sending:  /spanish need a tank  posts the Spanish to the channel you typed it in (also in WIM and ShaggyMessenger whisper windows);  /english  does the reverse.")
 	win:SetScript("OnHide", function() for _, l in ipairs(lists) do l:Hide() end end)
 	win:Hide()   -- new frames start shown: without this the first click "closed" it and it took a second one
 end
 
 function ShaggyTranslate_Toggle()
-	if not win then MakeWindow() end
+	if not win then
+		MakeWindow()
+		-- the Shaggy look (skin\ShaggySkin.lua, loaded first)
+		if ShaggySkin and ShaggySkin.Dress then ShaggySkin.Dress(win) end
+	end
 	if win:IsShown() then win:Hide() else Refresh() win:Show() end
 end
 SLASH_SHAGGYTRANSLATE1 = "/stranslate"
