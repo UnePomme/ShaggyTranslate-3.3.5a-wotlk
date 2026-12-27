@@ -3,7 +3,7 @@
 
 English / Spanish chat translation for World of Warcraft 3.3.5a (Wrath of the Lich King), done entirely inside the game.
 
-Current version: 3.2
+Current version: 3.5
 
 <img src="images/ShaggyTranslate.png" width="478" alt="ShaggyTranslate">
 
