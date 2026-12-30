@@ -1,8 +1,8 @@
 ## Interface: 30300
-## Title: ShaggyTranslate|cFF00FF00 v3.5|r
+## Title: ShaggyTranslate|cFF00FF00 v3.13|r
 ## Notes: English / Spanish chat translation inside the game. /spanish, /english, /stranslate.
 ## Author: Shaggy
-## Version: 3.5
+## Version: 3.13
 ## OptionalDeps: WIM, ShaggyMessenger, !Shaggy_Core
 ## SavedVariablesPerCharacter: ShaggyTranslateDB
 

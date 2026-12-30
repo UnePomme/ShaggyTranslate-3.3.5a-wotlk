@@ -2,8 +2,7 @@
 	ShaggySkin: the look of the Shaggy addons (new code by Shaggy).
 
 	Near-black windows with a thin Diablo frame, framed Diablo buttons with pointed ends, dark bars for edit boxes
-	and the Diablo text font (ExocetSmallCaps: ExocetSmall with its small letters drawn as smaller capitals,
-	so capital letters stand out). Artwork from DiabolicUI by Lars Norberg (Goldpaw), MIT License (see
+	and the font ShaggyReliquary, drawn by Shaggy for these addons, whose small letters are smaller capitals. Artwork from DiabolicUI by Lars Norberg (Goldpaw), MIT License (see
 	LICENSE-DiabolicUI.txt in this folder).
 
 	Every Shaggy addon carries this folder (skin\) and loads this file first, so each one has the look on its own.
@@ -26,7 +25,7 @@
 	A click outside a window ends typing in it (it stays open); a click outside a menu closes the menu.
 ]]
 local addonName = ...
-local VERSION = 9
+local VERSION = 13
 if ShaggySkin and (ShaggySkin.version or 0) >= VERSION then return end
 -- (an older copy that was loaded first stops looking after the clicks: this one does it)
 if ShaggySkin and ShaggySkin.care then ShaggySkin.care:Hide() end
@@ -34,10 +33,12 @@ if ShaggySkin and ShaggySkin.care then ShaggySkin.care:Hide() end
 local S = {}
 ShaggySkin = S
 S.version = VERSION
+-- The font draws its letters bigger than the sizes used in these addons mean: this much of a size is written
+S.LETTER = 0.82
 S.buttons = "stone"      -- the look of the framed buttons: "stone" (worn grey) or "dark" (S.Buttons)
 
 local MEDIA = [[Interface\AddOns\]] .. (addonName or "ShaggyAuctions") .. [[\skin\]]
-local FONT = MEDIA .. [[ExocetSmallCaps.ttf]]
+local FONT = MEDIA .. [[ShaggyReliquary.ttf]]
 local BAR = MEDIA .. [[statusbars\DiabolicUI_StatusBar_512x64_Dark_Warcraft.tga]]
 local EDGE = MEDIA .. [[textures\DiabolicUI_Tooltip_Small.tga]]
 local BTN_NORMAL = MEDIA .. [[textures\DiabolicUI_UIButton_300x51_Normal.tga]]
@@ -61,7 +62,7 @@ local function FontOK()
 	local ok = pcall(fontProbe.SetFont, fontProbe, FONT, 12)
 	ok = ok and pcall(fontProbe.SetText, fontProbe, "a")
 	local file = ok and fontProbe:GetFont()
-	if type(file) == "string" and file:lower():find("exocetsmall", 1, true) then fontOK = true end
+	if type(file) == "string" and file:lower():find("shaggyreliquary", 1, true) then fontOK = true end
 	return fontOK
 end
 
@@ -88,7 +89,7 @@ local function Font(obj, size, on)
 	if on then
 		if not FontOK() then return end
 		if not obj.shaggyFontObj then obj.shaggyFontObj = obj:GetFontObject() or false end
-		obj:SetFont(FONT, size)
+		obj:SetFont(FONT, size * S.LETTER)
 	elseif obj.shaggyFontObj ~= nil then
 		if obj.shaggyFontObj then obj:SetFontObject(obj.shaggyFontObj) end
 		obj.shaggyFontObj = nil
@@ -213,6 +214,23 @@ function S.ButtonLook(obj, look)
 	obj.shaggyLook = look
 	local set = capped[obj]
 	if set and set.on then CapHighlight(obj, true) LayCaps(obj) end
+end
+
+-- The words of a framed button, up by one: a capital in the exact middle of the button leaves the small capitals after
+-- it under the middle, and the word looks low. Only text that hangs on the middle of its button (none set: it does)
+local MIDDLE = { CENTER = true, LEFT = true, RIGHT = true }
+local function Raise(fs, on)
+	if (fs.shaggyUp or false) == (on and true or false) then return end
+	local up, points = on and 1 or -1, {}
+	for i = 1, fs:GetNumPoints() or 0 do
+		local p = { fs:GetPoint(i) }
+		if not MIDDLE[p[1]] or not MIDDLE[p[3] or p[1]] then return end
+		points[i] = p
+	end
+	if #points == 0 then points[1] = { "CENTER", fs:GetParent(), "CENTER", 0, 0 } end
+	fs.shaggyUp = on and true or nil
+	fs:ClearAllPoints()
+	for _, p in ipairs(points) do fs:SetPoint(p[1], p[2] or fs:GetParent(), p[3] or p[1], p[4] or 0, (p[5] or 0) + up) end
 end
 
 -- a framed button wide enough for its text between the two framed ends
@@ -388,7 +406,11 @@ function S.Apply(lib, kind, obj, on)
 			ButtonArt(obj, 1)
 		end
 		local fs = obj:GetFontString()
-		Font(fs, 16, on)
+		-- (a little smaller than the headings, which are 20, and than plain text of the usual size)
+		if fs then
+			Font(fs, fs.skinSize or obj.skinSize or 15, on)
+			Raise(fs, on)
+		end
 		if on then
 			S.FitButton(obj)
 		elseif obj.shaggyWidth then
@@ -446,6 +468,8 @@ end
 -- text keeps about the size it had: the Diablo font draws small, so a third bigger
 local function DressText(fs)
 	if dressed[fs] then return end
+	-- (it has its size already: the words of a framed button. A third bigger once more would be too big)
+	if fs.shaggyFontObj ~= nil then dressed[fs] = true return end
 	local _, h = fs:GetFont()
 	if not h then return end
 	dressed[fs] = true
