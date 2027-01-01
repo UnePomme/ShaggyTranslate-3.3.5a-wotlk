@@ -1,4 +1,4 @@
-# ShaggyTranslate 3.13
+# ShaggyTranslate 3.15
 
 English / Spanish chat translation done entirely inside the game: chat in the other language is shown translated,
 and `/spanish` and `/english` translate what you type (also in a WIM or ShaggyMessenger whisper window, where

@@ -2,7 +2,7 @@
 	ShaggySkin: the look of the Shaggy addons (new code by Shaggy).
 
 	Near-black windows with a thin Diablo frame, framed Diablo buttons with pointed ends, dark bars for edit boxes
-	and the font ShaggyReliquary, drawn by Shaggy for these addons, whose small letters are smaller capitals. Artwork from DiabolicUI by Lars Norberg (Goldpaw), MIT License (see
+	and the font Reliquary, drawn by Shaggy for these addons, whose small letters are smaller capitals. Artwork from DiabolicUI by Lars Norberg (Goldpaw), MIT License (see
 	LICENSE-DiabolicUI.txt in this folder).
 
 	Every Shaggy addon carries this folder (skin\) and loads this file first, so each one has the look on its own.
@@ -25,7 +25,7 @@
 	A click outside a window ends typing in it (it stays open); a click outside a menu closes the menu.
 ]]
 local addonName = ...
-local VERSION = 13
+local VERSION = 15
 if ShaggySkin and (ShaggySkin.version or 0) >= VERSION then return end
 -- (an older copy that was loaded first stops looking after the clicks: this one does it)
 if ShaggySkin and ShaggySkin.care then ShaggySkin.care:Hide() end
@@ -38,7 +38,7 @@ S.LETTER = 0.82
 S.buttons = "stone"      -- the look of the framed buttons: "stone" (worn grey) or "dark" (S.Buttons)
 
 local MEDIA = [[Interface\AddOns\]] .. (addonName or "ShaggyAuctions") .. [[\skin\]]
-local FONT = MEDIA .. [[ShaggyReliquary.ttf]]
+local FONT = MEDIA .. [[ReliquaryWorn.ttf]]
 local BAR = MEDIA .. [[statusbars\DiabolicUI_StatusBar_512x64_Dark_Warcraft.tga]]
 local EDGE = MEDIA .. [[textures\DiabolicUI_Tooltip_Small.tga]]
 local BTN_NORMAL = MEDIA .. [[textures\DiabolicUI_UIButton_300x51_Normal.tga]]
@@ -62,7 +62,7 @@ local function FontOK()
 	local ok = pcall(fontProbe.SetFont, fontProbe, FONT, 12)
 	ok = ok and pcall(fontProbe.SetText, fontProbe, "a")
 	local file = ok and fontProbe:GetFont()
-	if type(file) == "string" and file:lower():find("shaggyreliquary", 1, true) then fontOK = true end
+	if type(file) == "string" and file:lower():find("reliquary", 1, true) then fontOK = true end
 	return fontOK
 end
 
