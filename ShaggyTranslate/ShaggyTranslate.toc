@@ -1,12 +1,14 @@
 ## Interface: 30300
-## Title: ShaggyTranslate|cFF00FF00 v3.15|r
-## Notes: English / Spanish chat translation inside the game. /spanish, /english, /stranslate.
+## Title: ShaggyTranslate|cFF00FF00 v3.20|r
+## Notes: English / Spanish / Portuguese chat translation inside the game, and a reader for Orcish, Common and the other game languages. /spanish, /portuguese, /english, /stranslate.
 ## Author: Shaggy
-## Version: 3.15
+## Version: 3.20
 ## OptionalDeps: WIM, ShaggyMessenger, !Shaggy_Core
 ## SavedVariablesPerCharacter: ShaggyTranslateDB
 
 skin\ShaggySkin.lua
 Shaggy_Phrasebook.lua
+Shaggy_Phrasebook_PT.lua
+Shaggy_GameLanguages.lua
 Shaggy_Translate.lua
 Import.lua
